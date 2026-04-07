@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-select=none"/>
+    <title>DUERME REINA 💗</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: black;
+            color: #ff4d6d;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        /* La palabra GIGANTE en el centro */
+        #word-matrix {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 100;
+            font-size: 8px; /* Ajuste para que se entienda la forma */
+            line-height: 1.1;
+            white-space: pre;
+            display: none; 
+            color: #ff4d6d;
+            font-weight: bold;
+            background: rgba(0, 0, 0, 0.85); /* Fondo sólido para legibilidad */
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #ff4d6d;
+            animation: appear 0.8s ease-out forwards;
+        }
+
+        /* Mensaje final de texto */
+        #main-message, #btn-container {
+            position: relative;
+            z-index: 200;
+            display: none;
+            max-width: 90%;
+            background: rgba(10, 10, 10, 0.98);
+            padding: 25px;
+            border-radius: 20px;
+            border: 2px solid #ff4d6d;
+            box-shadow: 0 0 40px rgba(255, 77, 109, 0.6);
+        }
+
+        .texto-amor {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffb3c1;
+            line-height: 1.4;
+        }
+
+        .btn-aplasta {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px #ff4d6d;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        @keyframes appear {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(0.7); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .zzz { font-size: 3rem; display: block; margin-top: 10px; }
+
+        /* Responsivo para celulares */
+        @media (max-width: 600px) {
+            #word-matrix { font-size: 4px; padding: 15px; }
+            .texto-amor { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="matrixCanvas"></canvas>
+
+    <div id="word-matrix">
+BBBB   E   E  BBBB  EEEE  B   B  EEEE      B   B  EEEEE      BBBB  B   B  BBB  EEEE   BBBB  B   B  EEEEE  BBBBB  BBBB
+B   B  E   E  B     B   B BB BB  E         BB BB    E        B  B  BB BB B   B B   B  B     B   B    E      B    B  B
+BBBB   E   E  BBBB  EEEE  B B B  BBBB      B B B    E        BBBB  B B B B   B BBBB   BBBB  BBBBB    E      B    BBBB
+B   B  E   E  B     B B   B   B  E         B   B    E        B  B  B   B B   B B B        B B   B    E      B    B  B
+BBBB    EEE   BBBB  B  R  B   B  EEEE      B   B  EEEEE      B  B  B   B  BBB  B  R  BBBB  B   B  EEEEE    B    B  B
+
+B   B   EEEE  RRRR  M   M  OOO   SSSS  H   H  AAAA
+B   B  E     R   R MM MM O   O  S     H   H  A  A
+BBBbB   EEE   RRRR  M M M O   O  SSSS  HHHHH  AAAA
+B   B  E     R R   M   M O   O     S  H   H  A  A
+B   B   EEEE  R  R  M   M  OOO   SSSS  H   H  A  A
+    </div>
+
+    <div id="main-message">
+        <p class="texto-amor">
+            Amorshita te amo mushito chi duerme ya mi reina ya estare durmiendo cuando leas esto ajajaj ayy reina igual te amo mushitoo 🥺💗 chiii te amo mi preshioshaa nunca lo olvides reina 🥺💗
+        </p>
+        <span class="zzz">😴💤🐒</span>
+    </div>
+
+    <div id="btn-container">
+        <button class="btn-aplasta" onclick="mostrarAlerta()">APLASTA ACA</button>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('matrixCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, columns, drops;
+        const fontSize = 18;
+
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+            columns = Math.floor(width / fontSize);
+            drops = Array(columns).fill(1);
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+            ctx.fillRect(0, 0, width, height);
+            ctx.font = fontSize + 'px monospace';
+            for (let i = 0; i < drops.length; i++) {
+                const text = Math.random() > 0.5 ? '💗' : '🥺';
+                ctx.fillStyle = '#ff4d6d';
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+
+        setInterval(drawMatrix, 50);
+
+        // --- MANEJO DE TIEMPOS ---
+
+        // A los 3 segundos aparece la matriz de B y E gigante
+        setTimeout(() => {
+            document.getElementById('word-matrix').style.display = 'block';
+        }, 3000);
+
+        // A los 6 segundos sale el mensaje de texto final
+        setTimeout(() => {
+            document.getElementById('word-matrix').style.display = 'none';
+            document.getElementById('main-message').style.display = 'block';
+            
+            setTimeout(() => {
+                document.getElementById('btn-container').style.display = 'block';
+            }, 2000);
+        }, 6000);
+
+        function mostrarAlerta() {
+            alert("QUE NEGRA USHHH YA DUERME REINAA TE AMO 💗🥺");
+        }
+    </script>
+</body>
+</html>
